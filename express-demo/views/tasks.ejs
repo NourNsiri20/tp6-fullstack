@@ -1,0 +1,16 @@
+<h1>Liste des tâches</h1>
+
+<ul>
+  <% tasks.forEach(task => { %>
+    <li>
+      <%= task.title %> -
+      <% if (task.done) { %>
+        ✔️ Terminée
+      <% } else { %>
+        ⏳ En cours
+      <% } %>
+    </li>
+  <% }) %>
+</ul>
+
+<a href="/">Retour à l'accueil</a>

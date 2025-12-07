@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tasks</title>
+</head>
+<body>
+
+<h1>Gestionnaire de tâches</h1>
+
+<p>Nombre total de tâches : <%= total %></p>
+
+<h3>Ajouter une tâche</h3>
+<form id="taskForm">
+    <input type="text" name="title" id="title" placeholder="Titre de la tâche">
+    <button type="submit">Ajouter</button>
+</form>
+
+<h3>Liste des tâches</h3>
+<ul id="taskList">
+    <% tasks.forEach(task => { %>
+        <li><%= task.title %></li>
+    <% }); %>
+</ul>
+
+<script>
+document.getElementById('taskForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const title = document.getElementById('title').value;
+
+    const response = await fetch('/tasks', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title })
+    });
+
+    const data = await response.json();
+
+    if (response.status === 400) {
+        alert(data.error);
+        return;
+    }
+
+    location.reload();
+});
+</script>
+
+</body>
+</html>
